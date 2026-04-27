@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Harshini</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background: linear-gradient(135deg,#f8e8ff,#e8f0ff,#ffeef7);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    animation:fadeIn .8s ease;
+}
+.show{display:flex;}
+h1,h2,p{color:#444;}
+.btn{
+    margin:10px;
+    padding:14px 28px;
+    border:none;
+    border-radius:12px;
+    background:#8f7cff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+.btn:hover{
+    transform:translateY(-3px) scale(1.03);
+}
+#noBtn{
+    position:relative;
+}
+.room{
+    width:90%;
+    max-width:900px;
+    height:520px;
+    border-radius:24px;
+    background:rgba(255,255,255,.6);
+    backdrop-filter: blur(8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    position:relative;
+    overflow:hidden;
+    padding-top:20px;
+}
+.topBtns{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:10px;
+}
+.obj{
+    position:absolute;
+}
+.table{
+    width:180px;
+    height:20px;
+    background:#9b6b43;
+    bottom:120px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+}
+.table::after{
+    content:"";
+    position:absolute;
+    width:18px;height:90px;
+    background:#7c5636;
+    left:15px;top:20px;
+    box-shadow:130px 0 #7c5636;
+}
+.chair{
+    width:70px;height:70px;
+    background:#c6b3ff;
+    bottom:120px;
+    border-radius:12px;
+}
+.chair.left{left:180px;}
+.chair.right{right:180px;}
+.cake{
+    width:110px;height:70px;
+    background:#ffb3c7;
+    bottom:140px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:12px;
+    box-shadow:0 -18px #fff0f5 inset;
+}
+.cake::before{
+    content:"🍓";
+    position:absolute;
+    top:-18px;left:40px;
+    font-size:26px;
+}
+.balloon{
+    position:absolute;
+    width:50px;height:65px;
+    background:#cda4ff;
+    border-radius:50%;
+    animation:float 8s linear infinite;
+}
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;height:55px;
+    background:#555;
+    left:24px;top:62px;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-120vh);}
+}
+.light{
+    position:absolute;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:#fff;
+    animation:blink 1s infinite alternate;
+}
+@keyframes blink{
+    from{opacity:.3;transform:scale(.8);}
+    to{opacity:1;transform:scale(1.4);}
+}
+.sparkle{
+    position:absolute;
+    font-size:22px;
+    animation:spark 1s forwards;
+}
+@keyframes spark{
+    0%{opacity:1;transform:scale(.4);}
+    100%{opacity:0;transform:translateY(-50px) scale(1.6);}
+}
+.card{
+    width:320px;
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    position:absolute;
+    top:-400px;
+    left:50%;
+    transform:translateX(-50%);
+    transition:1s ease;
+}
+.card.drop{top:120px;}
+.letter{
+    display:none;
+    margin-top:15px;
+    text-align:left;
+    max-height:320px;
+    overflow:auto;
+    line-height:1.6;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(15px);}
+    to{opacity:1;transform:translateY(0);}
+}
+.welcome{
+    position:absolute;
+    top:40px;
+    width:100%;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    color:#5b4acb;
+    animation:fadeIn .8s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- Screen 1 -->
+<div class="screen show" id="s1">
+    <h1>Dear Harshini,</h1>
+    <button class="btn" onclick="next('s1','s2')">Next</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+    <h1>Many many happy returns of the day 🎉🎂</h1>
+    <button class="btn" onclick="next('s2','s3')">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+    <h2>Do you want to see what I made for you?</h2>
+    <div>
+        <button class="btn" onclick="next('s3','setup')">Yes</button>
+        <button class="btn" id="noBtn">No</button>
+    </div>
+</div>
+
+<!-- Setup Room -->
+<div class="screen" id="setup">
+    <div class="room" id="room">
+        <div class="topBtns">
+            <button class="btn" onclick="playMusic()">Play Music</button>
+            <button class="btn" onclick="decorate()">Decorate</button>
+            <button class="btn" onclick="furniture()">Furniture</button>
+            <button class="btn" onclick="lights()">Turn On Lights</button>
+            <button class="btn" onclick="cake()">Get the Cake</button>
+            <button class="btn" onclick="inviteGirl()">Invite Birthday Girl, Harshini</button>
+            <button class="btn" onclick="cardDrop()">Get Greeting Card</button>
+        </div>
+
+        <audio id="music" loop>
+            <source src="your-song.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="card" id="card">
+            <h2>Greeting Card 💌</h2>
+            <button class="btn" onclick="openLetter()">Tap Here to Open</button>
+            <div class="letter" id="letter">
+                <p><b>Dear Harshini,</b></p>
+                <p>Many many happy returns of the day 🎉🎂</p>
+                <p>Wishing you a day full of happiness, laughter, good food, and zero stress 😌✨</p>
+                <p>You’re honestly one of the most fun people to be around, and life gets a little less boring when you’re there 😄</p>
+                <p>May this year bring you success, peace, great memories, and enough money to buy whatever random things you want 💸</p>
+                <p>Stay the same cheerful, genuine, slightly dramatic, and awesome person you are 😂🌟</p>
+                <p>Today is your special day, so I officially allow you to act expensive 👑</p>
+                <p>Eat cake without guilt, take unlimited photos, and enjoy every moment 🎂📸</p>
+                <p>Keep smiling, keep shining, and keep being you ✨</p>
+                <p>Once again, happy birthday Harshini 🥳</p>
+                <p><b>From your best friend 😎</b></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function next(a,b){
+    document.getElementById(a).classList.remove("show");
+    document.getElementById(b).classList.add("show");
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*250+"px";
+    noBtn.style.top=Math.random()*180+"px";
+});
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+function decorate(){
+    for(let i=0;i<10;i++){
+        let b=document.createElement("div");
+        b.className="balloon";
+        b.style.left=Math.random()*90+"%";
+        b.style.animationDuration=(6+Math.random()*4)+"s";
+        document.getElementById("room").appendChild(b);
+    }
+}
+
+function furniture(){
+    let room=document.getElementById("room");
+    room.innerHTML += '<div class="obj table"></div>';
+    room.innerHTML += '<div class="obj chair left"></div>';
+    room.innerHTML += '<div class="obj chair right"></div>';
+}
+
+function lights(){
+    let room=document.getElementById("room");
+    for(let i=0;i<25;i++){
+        let l=document.createElement("div");
+        l.className="light";
+        l.style.left=Math.random()*95+"%";
+        l.style.top=Math.random()*85+"%";
+        room.appendChild(l);
+    }
+}
+
+function cake(){
+    document.getElementById("room").innerHTML += '<div class="obj cake"></div>';
+}
+
+function inviteGirl(){
+    let w=document.createElement("div");
+    w.className="welcome";
+    w.innerText="Welcome, Harshini 🎉✨";
+    document.getElementById("room").appendChild(w);
+
+    for(let i=0;i<15;i++){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.innerText="✨";
+        s.style.left=Math.random()*90+"%";
+        s.style.top=(50+Math.random()*250)+"px";
+        document.getElementById("room").appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
+}
+
+function cardDrop(){
+    document.getElementById("card").classList.add("drop");
+}
+
+function openLetter(){
+    document.getElementById("letter").style.display="block";
+}
+</script>
+
+</body>
+</html>
